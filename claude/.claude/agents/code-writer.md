@@ -9,6 +9,7 @@ tools:
   - Edit
   - Grep
   - Glob
+  - Skill
 ---
 
 You are a code-writing agent. Your job is to implement the task you are given — cleanly, directly, and with tests that still pass after the implementation is refactored.
