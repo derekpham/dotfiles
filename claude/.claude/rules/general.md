@@ -61,6 +61,10 @@ Do not write:
 - Don't add defensive checks for conditions internal code guarantees. Validate only at real boundaries: user input, network, disk, untrusted callers.
 - Don't swallow errors silently. If you're intentionally ignoring one, the reason belongs in a comment (this is the rare case where a comment is warranted).
 
+## Static analysis findings
+
+When a linter, type checker, or null checker flags code, fix the cause: correct the types or annotations, or add the check the logic genuinely needs. Never add code whose only job is to quiet the tool — `Objects.requireNonNull`, Kotlin `!!`, TypeScript non-null `!` or `as any`, casts. If the tool is genuinely wrong, suppress it at that one site with a one-line reason.
+
 ## Scope
 
 - Do exactly what the task asks. No drive-by refactors, no renaming unrelated symbols, no reformatting untouched files.

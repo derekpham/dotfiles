@@ -58,7 +58,7 @@ Repeat steps 4–6 for each PR in the approved plan, in order. Start the next PR
 - All code, in every phase (implementation, integration tests, review fixes, CI-failure fixes), goes through a code-writer agent (except trivial changes) and follows the rules in `~/.claude/rules/`.
 - In code-writer briefs, put production metrics, review-thread rationale, and other background under a heading **Background (not for code comments)**. Writers echo brief context into comments; keep the goal and constraints separate from the why.
 - One-off subagents you launch yourself (security reviews, false-positive checks, lookups) run with `model: sonnet`, unless the change touches auth, storage, or crypto.
-- Each repo's `CLAUDE.md` keeps a short code map (top-level areas and key files, one line each) so agents spend less time exploring. Update it in the PR that adds or moves a key file.
+- Each repo's `CLAUDE.md` keeps a short code map so agents spend less time exploring: one line per package or folder, plus locations a search wouldn't reveal (generated files, unusual homes, test harnesses). No class lists; agents find classes by searching, and lists go stale on every rename. Update it in the PR that adds, moves or removes a package.
 
 ### Personal repos: pushing and cleanup
 
