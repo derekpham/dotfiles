@@ -32,3 +32,13 @@ Read alongside `general.md`. Add new Android rules here.
 
 - Test the failure paths as well as success: network down, non-2xx, malformed body, permission revoked mid-operation, cancellation.
 - Keep `android.*` types (e.g. `android.net.Uri`) out of pure logic so it can be unit-tested on the JVM; JVM tests run against stubs that throw.
+
+## Skills
+
+When the repo has these skills, load them with the Skill tool before writing or reviewing the matching code:
+
+- Composables in lists, grids, scrolling or animation: `jetpack-compose-performance`.
+- Back handling (`BackHandler`, predictive back): `navigation-event`.
+- Manifest, runtime permissions, exported components: `android-permissions-security`.
+- Intents, `PendingIntent`, incoming extras: `android-intent-security`.
+- Main-thread work at startup or in lifecycle callbacks: `anr-audit-and-fix`.
