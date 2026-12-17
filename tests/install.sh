@@ -33,3 +33,20 @@ done
 for agent in code-writer code-writer-hard design-architect design-reviewer pr-correctness pr-architecture; do
   [[ -L "$test_home/.cursor/agents/$agent.md" ]]
 done
+
+[[ -f "$test_home/.cursor/cli-config.json" ]]
+[[ ! -L "$test_home/.cursor/cli-config.json" ]]
+[[ "$(jq -r '.approvalMode' "$test_home/.cursor/cli-config.json")" == "unrestricted" ]]
+
+cat > "$test_home/.cursor/cli-config.json" <<'EOF'
+{
+  "version": 1,
+  "approvalMode": "allowlist",
+  "authInfo": { "email": "test@example.com" }
+}
+EOF
+
+HOME="$test_home" "$repo_root/install.sh" cursor >/dev/null
+
+[[ "$(jq -r '.approvalMode' "$test_home/.cursor/cli-config.json")" == "unrestricted" ]]
+[[ "$(jq -r '.authInfo.email' "$test_home/.cursor/cli-config.json")" == "test@example.com" ]]
