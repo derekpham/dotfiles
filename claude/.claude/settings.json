@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cmd=$(jq -r '.tool_input.command // \"\"'); if echo \"$cmd\" | grep -qE '(^|[[:space:]:/])(master|main)([[:space:]:]|$)'; then printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Blocked: git push to master/main is not allowed. Push to a feature branch and open a PR instead.\"}}'; fi",
+            "command": "payload=$(cat); if [ -n \"$(printf '%s' \"$payload\" | jq -r '.cursor_version // empty')\" ] && [ -f \"$HOME/.cursor/hooks/protect-primary-push.sh\" ]; then exit 0; fi; cmd=$(printf '%s' \"$payload\" | jq -r '.tool_input.command // \"\"'); if echo \"$cmd\" | grep -qE '(^|[;&|[:space:]])git[[:space:]]+push([[:space:]]|$)' && echo \"$cmd\" | grep -qE '(^|[[:space:]:/])(master|main)([[:space:];&|]|$)'; then printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Blocked: git push to master/main is not allowed. Push to a feature branch and open a PR instead.\"}}'; fi",
             "if": "Bash(git push:*)"
           }
         ]
@@ -32,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$HOME/.claude/skills/ship/SKILL.md\" ]; then echo 'PR created. CI monitoring is OFF and stays off through implementation and review cycles. When all changes are done and reviewed, run /ship to arm the CI-monitoring loop and drive it green.'; fi",
+            "command": "payload=$(cat); if [ -n \"$(printf '%s' \"$payload\" | jq -r '.cursor_version // empty')\" ] && [ -f \"$HOME/.cursor/hooks/pr-created-reminder.sh\" ]; then exit 0; fi; cmd=$(printf '%s' \"$payload\" | jq -r '.tool_input.command // \"\"'); if [ -f \"$HOME/.claude/skills/ship/SKILL.md\" ] && echo \"$cmd\" | grep -qE '(^|[;&|[:space:]])gh[[:space:]]+pr[[:space:]]+create([[:space:]]|$)'; then echo 'PR created. CI monitoring is OFF and stays off through implementation and review cycles. When all changes are done and reviewed, run /ship to arm the CI-monitoring loop and drive it green.'; fi",
             "if": "Bash(gh pr create:*)"
           }
         ]

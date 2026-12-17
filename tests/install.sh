@@ -21,3 +21,12 @@ for skill in pr-create pr-review ship; do
 done
 
 [[ -L "$test_home/.codex/AGENTS.md" ]]
+
+HOME="$test_home" "$repo_root/install.sh" cursor >/dev/null
+
+[[ -L "$test_home/.cursor/hooks.json" ]]
+[[ -L "$test_home/.cursor/rules/workflow.mdc" ]]
+for hook in protect-primary-push.sh pr-created-reminder.sh worktree-cleanup.sh; do
+  [[ -L "$test_home/.cursor/hooks/$hook" ]]
+  [[ -x "$test_home/.cursor/hooks/$hook" ]]
+done

@@ -12,7 +12,7 @@ From a URL, a number, or the current branch (`gh pr view`). If ambiguous, ask th
 
 ## 2. Fan out to the diff-review subagents in parallel
 
-In a single message with two `Agent` tool calls, invoke:
+In a single message with two parallel subagent tool calls (`Agent` / `Task`), invoke:
 
 - `pr-correctness` — bugs, error handling, test coverage, language-specific issues.
 - `pr-architecture` — design, abstractions, module boundaries, fit with existing patterns.

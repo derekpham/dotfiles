@@ -8,7 +8,7 @@ Open a pull request the way Derek wants them opened.
 
 ## 1. Ask why first — wait for the answer
 
-Before drafting the title or body, use `AskUserQuestion` to ask the human: **why is this change necessary?**
+Before drafting the title or body, ask the human (via `AskUserQuestion` / `AskQuestion`): **why is this change necessary?**
 
 Do **not** infer the motivation from the diff, branch name, or commit messages. The whole point of this skill is that the diff already explains *what*; only the human can explain *why*. The user's answer becomes the foundation of both the title and the `## Why` section.
 
