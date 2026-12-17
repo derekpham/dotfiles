@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "./hooks/protect-primary-push.sh",
+        "timeout": 3
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "./hooks/pr-created-reminder.sh",
+        "matcher": "^Shell$",
+        "timeout": 3
+      }
+    ],
+    "stop": [
+      {
+        "command": "if [ -f \"$HOME/.cursor/hooks/ci-loop-guard.sh\" ]; then bash \"$HOME/.cursor/hooks/ci-loop-guard.sh\"; fi",
+        "timeout": 30,
+        "loop_limit": null
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "./hooks/worktree-cleanup.sh",
+        "timeout": 3
+      }
+    ]
+  }
+}
