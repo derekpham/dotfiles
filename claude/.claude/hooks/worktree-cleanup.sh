@@ -8,6 +8,7 @@ command -v jq >/dev/null 2>&1 || exit 0
 
 payload=$(cat 2>/dev/null || true)
 if [ -n "$(printf '%s' "$payload" | jq -r '.cursor_version // empty' 2>/dev/null)" ] &&
+   [ -f "$HOME/.cursor/hooks.json" ] &&
    [ -f "$HOME/.cursor/hooks/worktree-cleanup.sh" ]; then
   exit 0
 fi

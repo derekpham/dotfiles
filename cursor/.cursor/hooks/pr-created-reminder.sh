@@ -3,7 +3,7 @@
 set -uo pipefail
 
 command -v jq >/dev/null 2>&1 || exit 0
-[ -f "$HOME/.claude/skills/ship/SKILL.md" ] || exit 0
+[ -f "$HOME/.claude/skills/ship/SKILL.md" ] || [ -f "$HOME/.cursor/skills/ship/SKILL.md" ] || exit 0
 
 payload=$(cat 2>/dev/null || true)
 command_text=$(printf '%s' "$payload" | jq -r '.tool_input.command // ""' 2>/dev/null)
