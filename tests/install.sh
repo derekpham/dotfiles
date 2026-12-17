@@ -30,3 +30,6 @@ for hook in protect-primary-push.sh pr-created-reminder.sh worktree-cleanup.sh; 
   [[ -L "$test_home/.cursor/hooks/$hook" ]]
   [[ -x "$test_home/.cursor/hooks/$hook" ]]
 done
+for agent in code-writer code-writer-hard design-architect design-reviewer pr-correctness pr-architecture; do
+  [[ -L "$test_home/.cursor/agents/$agent.md" ]]
+done
