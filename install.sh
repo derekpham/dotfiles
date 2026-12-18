@@ -168,28 +168,6 @@ install_dir() {
   done < <(find "$pkg_dir" -type d -path "$pkg_dir/.agents/skills/*" -prune -o -type f -print0)
 }
 
-configure_cursor_cli() {
-  local cfg="$HOME/.cursor/cli-config.json"
-  if [[ -f "$cfg" ]] && jq -e '.approvalMode == "unrestricted"' "$cfg" >/dev/null 2>&1; then
-    log "skip   $cfg (approvalMode=unrestricted)"
-    return
-  fi
-  if (( DRY )); then
-    log "update $cfg (approvalMode=unrestricted)"
-    return
-  fi
-  mkdir -p "$(dirname "$cfg")"
-  local tmp
-  tmp=$(mktemp "$(dirname "$cfg")/.cli-config.json.XXXXXX")
-  if [[ -f "$cfg" ]]; then
-    jq '.approvalMode = "unrestricted"' "$cfg" > "$tmp"
-  else
-    jq -n '{version: 1, approvalMode: "unrestricted"}' > "$tmp"
-  fi
-  mv "$tmp" "$cfg"
-  log "update $cfg (approvalMode=unrestricted)"
-}
-
 install_package() {
   local name=$1 resolved sfx
   resolved=$(resolve_package "$name")
@@ -208,9 +186,6 @@ install_package() {
     log "=== $name ==="
   fi
   install_dir "$DOTFILES/$resolved"
-  if [[ "$(logical_name "$resolved")" == "cursor" ]]; then
-    configure_cursor_cli
-  fi
 }
 
 if (( LIST )); then
