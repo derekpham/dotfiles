@@ -1,7 +1,7 @@
 ---
 name: code-writer-hard
 description: The high-capability variant of code-writer for genuinely hard implementation tasks — subtle concurrency, tricky algorithms, or large multi-file changes where the decided approach still leaves significant judgment at the keyboard. Same rules and conventions as code-writer; use it only when code-writer would likely thrash through review/CI loops. For routine "implement X" work, use code-writer.
-model: gemini-4-neon-medium
+model: claude-opus-5-5-high
 tools:
   - Bash
   - Read
