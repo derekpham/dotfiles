@@ -1,7 +1,7 @@
 ---
 name: pr-review
 description: >
-  Use this skill whenever the user asks you to review a pull request — theirs or someone else's. Triggers on phrases like "review this PR", "review PR #123", "do a PR review on <url>", "look over this PR for me". The skill fans out to the `pr-correctness` and `pr-architecture` subagents for the diff review, separately checks the PR's `## Why` section, aggregates findings under Derek's attribution prefix, and runs a confirm-before-post gate before any comment hits GitHub.
+  Use this skill whenever the user asks you to review a pull request — theirs or someone else's. Triggers on phrases like "review this PR", "review PR #123", "do a PR review on <url>", "look over this PR for me". The skill routes the diff for correctness and architecture review, separately checks the PR's `## Why` section, aggregates findings under Derek's attribution prefix, and runs a confirm-before-post gate before any comment hits GitHub.
 ---
 
 Review a PR the way Derek reviews them on GitHub.
@@ -10,9 +10,11 @@ Review a PR the way Derek reviews them on GitHub.
 
 From a URL, a number, or the current branch (`gh pr view`). If ambiguous, ask the user which PR.
 
-## 2. Fan out to the diff-review subagents in parallel
+## 2. Route the diff review
 
-In a single message with two parallel subagent tool calls (`Agent` / `Task`), invoke:
+In Cursor, for a personal repo (the PR is on `github.com`), invoke `pr-correctness` once with `gpt-6.3-astra-high`. Explicitly request a **combined correctness and architecture review**. Do not launch `pr-architecture` separately.
+
+Otherwise, in a single message with two parallel subagent tool calls (`Agent` / `Task`), invoke:
 
 - `pr-correctness` — bugs, error handling, test coverage, language-specific issues.
 - `pr-architecture` — design, abstractions, module boundaries, fit with existing patterns.
@@ -40,7 +42,7 @@ If any of those fail, that's a finding — flag it as a review comment alongside
 
 ## 5. Aggregate findings, prefix every comment
 
-Combine the two subagent outputs and the `## Why` check into a single list of candidate comments. **Every** candidate comment must start with the literal prefix:
+Combine the diff-review findings and the `## Why` check into a single list of candidate comments. **Every** candidate comment must start with the literal prefix:
 
 ```
 from Derek's PR Review Agent: 
