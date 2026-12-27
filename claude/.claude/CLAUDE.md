@@ -27,7 +27,7 @@
 
 Repeat steps 4–6 for each PR in the approved plan, in order. Start the next PR only when the user says so. If the previous PR hasn't merged yet, branch the next one from it.
 
-4. Delegate the PR's scope from the plan to the `code-writer` agent (or `code-writer-hard` for genuinely hard tasks). Keep the brief to the goal, constraints, and anything not yet written down; point to the feature doc or saved plan for the rest instead of restating it. The code-writer will follow its own rules for:
+4. Delegate the PR's scope from the plan to the `code-writer` agent (Sonnet). Use `code-writer-hard` (Opus) when the design or plan leaves judgment open for implementation: subtle concurrency, tricky algorithms, or large multi-file changes. Default to `code-writer-hard` when the design touches concurrency, crypto, or storage. Keep the brief to the goal, constraints, and anything not yet written down; point to the feature doc or saved plan for the rest instead of restating it. The code-writer will follow its own rules for:
    - Writing unit tests for all new/changed exported methods.
    - Full branch coverage of new code paths (unless awkward to achieve — e.g. platform-specific error paths, unreachable defensive branches).
    - Behavior-based assertions, not implementation-detail assertions.
