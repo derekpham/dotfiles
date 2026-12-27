@@ -39,8 +39,9 @@ Repeat steps 4–6 for each PR in the approved plan, in order. Start the next PR
 
 5. **Self-review before pushing.** Scale the review to the change:
    - **Docs, config, or assets only** (no code): review the diff yourself; no subagents.
-   - **Under ~150 changed lines, not touching auth, storage, crypto, network, or concurrency:** run `pr-correctness` alone; it also covers the architecture basics.
-   - **Everything else:** run both `pr-correctness` and `pr-architecture`.
+   - **Personal repos (`github.com` remotes):** review the diff yourself, even for code. Do not run `pr-correctness`, `pr-architecture`, or a security review per PR. The user runs them across a range of PRs, commits, or a claimed feature with the `batch-review` skill.
+   - **Other repos, under ~150 changed lines, not touching auth, storage, crypto, network, or concurrency:** run `pr-correctness` alone; it also covers the architecture basics.
+   - **Other code changes:** run both `pr-correctness` and `pr-architecture`.
 
    The reviews must verify:
    - All new exported methods have unit tests.
